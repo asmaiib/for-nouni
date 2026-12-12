@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Nouni</title>
+<meta name="claude:search" content="A small interactive greeting site with a welcome screen that fades into a two-choice question. One choice shows a cartoon nurse with a proud, encouraging message; the other assembles a spinning 3D voxel flower bouquet of roses and daisies in a paper wrap. Soft blush pinks, plum night sky, handwritten script lettering. A gift page, digital card, virtual bouquet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#22101f;--plum2:#3b1735;--rose:#e0457b;--blush:#ffd9e4;--cream:#fff7f9;--lav:#8b6cf0;--ink:#3a1830}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:16px/1.55 Quicksand,system-ui,sans-serif;color:var(--ink);overflow:hidden;background:var(--plum)}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.scr.on{opacity:1;pointer-events:auto}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05}
+footer{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));text-align:center;font-size:14px;letter-spacing:.02em;z-index:20;pointer-events:none;color:#ffc9da;text-shadow:0 1px 8px #0006}
+footer b{font-family:"Great Vibes",cursive;font-size:24px;font-weight:400;color:#fff;margin-inline-start:4px}
+body.light footer{color:#9a5a7c;text-shadow:none}body.light footer b{color:#c2185b}
+footer .h{display:inline-block;color:var(--rose);animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.35)}40%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 90% at 50% 110%,#5a1f4a 0%,var(--plum2) 40%,var(--plum) 100%)}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe3ee;animation:tw 3s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#ffb3c9,#e0457b);opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+</style>
+<div id="sky"></div>
+
+<style>
+#welcome{z-index:5;color:#fff;text-align:center}
+#welcome h1{font-size:clamp(72px,18vw,170px);margin:0;color:#fff;text-shadow:0 0 30px #e0457b99,0 0 80px #e0457b55;animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both}
+#welcome p{margin:6px 0 0;font-size:17px;color:#ffc9da;letter-spacing:.08em;animation:rise 1.6s .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+</style>
+<section id="welcome" class="scr on">
+  <h1 class="script">Welcome</h1>
+  <p>something little, made just for you</p>
+</section>
+
+<style>
+#ask{z-index:5;color:#fff;text-align:center;padding:24px}
+#ask h2{font-size:clamp(64px,15vw,130px);margin:0 0 10px;text-shadow:0 0 30px #e0457b88}
+#ask .sub{color:#ffc9da;margin:0 0 34px;font-size:17px}
+.opts{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.opt{appearance:none;border:0;cursor:pointer;font:700 19px Quicksand,sans-serif;padding:20px 30px;min-width:220px;border-radius:999px;color:#fff;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 30px #0005}
+.opt:hover,.opt:focus-visible{transform:translateY(-4px) scale(1.03)}
+.opt:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.opt.n{background:linear-gradient(135deg,#7f63f0,#b06cf0)}
+.opt.f{background:linear-gradient(135deg,#ff6f9b,#e0457b)}
+.opt small{display:block;font-weight:600;font-size:13px;opacity:.85;margin-top:2px}
+#ask.on h2{animation:rise 1.2s both}#ask.on .sub{animation:rise 1.2s .2s both}#ask.on .opts{animation:rise 1.2s .4s both}
+</style>
+<section id="ask" class="scr">
+  <h2 class="script">Are you…?</h2>
+  <p class="sub">pick the one that's you</p>
+  <div class="opts">
+    <button class="opt n" id="bNurse">Nurse Nouni<small>the hero in scrubs</small></button>
+    <button class="opt f" id="bNouni">Nouni<small>just the sweetest you</small></button>
+  </div>
+</section>
+
+<style>
+#nurse{z-index:6;background:radial-gradient(100% 80% at 50% 100%,#ffe4ec 0%,#fff2f6 55%,#fbeaff 100%);padding:24px 20px 70px;overflow:hidden}
+#nurse .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center;max-width:1100px;width:100%;height:100%}
+#nurse .pic{position:relative;height:min(78vh,640px);display:flex;justify-content:center;align-items:flex-end}
+#nurse .pic::before{content:"";position:absolute;width:82%;aspect-ratio:1;bottom:6%;border-radius:50%;background:radial-gradient(circle,#ffc4d6 0%,#e9d9ff 60%,transparent 70%)}
+#nurse img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+#nurse h2{font-size:clamp(52px,8vw,96px);color:#c2185b;margin:0 0 14px}
+#nurse .msg{font-size:clamp(19px,2.3vw,24px);font-weight:600;color:var(--ink);margin:0 0 14px;max-width:30ch}
+#nurse .msg2{font-size:17px;color:#7a4a69;margin:0 0 28px;max-width:34ch}
+.back{appearance:none;cursor:pointer;border:2px solid currentColor;background:transparent;font:700 15px Quicksand,sans-serif;padding:12px 22px;border-radius:999px;min-height:44px}
+#nurse .back{color:#8b6cf0}
+#nurse.on .txt>*{animation:rise 1s both}#nurse.on .txt>*:nth-child(2){animation-delay:.2s}#nurse.on .txt>*:nth-child(3){animation-delay:.4s}#nurse.on .txt>*:nth-child(4){animation-delay:.6s}
+#nurse.on .pic{animation:rise 1.2s both}
+.hrt{position:absolute;bottom:-40px;color:#ff7aa3;font-size:22px;animation:up linear infinite;opacity:.7}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+#nurse footer,#nurse~footer{}
+@media(max-width:760px){
+  #nurse .wrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;text-align:center;gap:8px}
+  #nurse .pic{height:auto;min-height:0}
+  #nurse img{height:100%;max-height:48vh}
+  #nurse .msg,#nurse .msg2{margin-inline:auto}
+}
+</style>
+<section id="nurse" class="scr">
+  <div id="hearts"></div>
+  <div class="wrap">
+    <div class="pic"><img src="nurse.webp" alt="Cartoon nurse in blue scrubs with a purple stethoscope"></div>
+    <div class="txt">
+      <h2 class="script">Proud of you, my nurse!</h2>
+      <p class="msg">I always knew you'd do something great in the future, and look at you now.</p>
+      <p class="msg2">Every heart you care for is lucky to have you. Keep shining, Nurse Nouni.</p>
+      <button class="back" data-back>← back</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#flower{z-index:6;background:radial-gradient(90% 70% at 50% 55%,#4a1a40 0%,#22101f 70%,#14080f 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#flower .cap{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;color:#fff;pointer-events:none;padding:0 16px}
+#flower h2{font-size:clamp(46px,8vw,84px);margin:0;text-shadow:0 0 24px #e0457b99}
+#flower .cap p{margin:2px 0 0;color:#ffc9da;font-size:15px}
+#flower .back{position:absolute;left:16px;top:16px;color:#ffc9da;z-index:3}
+#flower .hint{position:absolute;bottom:56px;left:0;right:0;text-align:center;color:#ffc9da99;font-size:13px;pointer-events:none;transition:opacity 1s}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffc9da;font-size:15px;pointer-events:none}
+@media(max-width:600px){#flower .back{top:auto;bottom:90px;left:50%;transform:translateX(-50%)}}
+</style>
+<section id="flower" class="scr">
+  <canvas id="gl"></canvas>
+  <div id="load">picking flowers…</div>
+  <div class="cap">
+    <h2 class="script">A bouquet for you, Nouni</h2>
+    <p>every little block picked with love</p>
+  </div>
+  <button class="back" data-back>← back</button>
+  <div class="hint" id="hint">drag to spin it</div>
+</section>
+
+<footer>Made with <span class="h">♥</span> love from <b>Asoomi</b></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* sky: stars + petals */
+const sky=$('#sky');
+let h='';
+for(let i=0;i<70;i++)h+=`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;transform:scale(${.5+Math.random()})"></i>`;
+for(let i=0;i<14;i++)h+=`<i class="petal" style="left:${Math.random()*100}%;--dx:${(Math.random()-.5)*200}px;animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*15}s"></i>`;
+sky.innerHTML=h;
+
+let hh='';
+for(let i=0;i<16;i++)hh+=`<span class="hrt" style="left:${Math.random()*100}%;font-size:${14+Math.random()*20}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s">♥</span>`;
+$('#hearts').innerHTML=hh;
+
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.body.classList.toggle('light',id==='nurse');};
+setTimeout(()=>show('ask'),3000);
+$('#bNurse').onclick=()=>show('nurse');
+$('#bNouni').onclick=()=>{show('flower');startBouquet();};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show('ask'));
+
+/* ---------- voxel bouquet ---------- */
+let started=false;
+function startBouquet(){
+  if(started){ return; }
+  if(!window.THREE){ $('#load').textContent='loading the flowers…'; setTimeout(startBouquet,300); return; }
+  started=true; $('#load').style.display='none';
+
+  const cv=$('#gl');
+  const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(38,1,1,1000);
+  scene.add(new THREE.HemisphereLight(0xfff0f5,0x3a1030,.85));
+  const sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(30,50,40);scene.add(sun);
+  const rim=new THREE.DirectionalLight(0xff8fb5,.35);rim.position.set(-40,10,-30);scene.add(rim);
+
+  const P=[]; // {x,y,z,c}
+  const C=(hex)=>new THREE.Color(hex);
+  const pal={
+    red:['#b0123c','#d81e4d','#8a0b2c'],
+    pink:['#f06c9b','#ffa3c2','#d94a7f'],
+    blush:['#ffc8d8','#ffe1ea','#f59ab8'],
+    white:['#ffffff','#f4eef2','#e6dbe2'],
+    daisyW:'#fffdfd',daisyY:'#ffcf3a',daisyY2:'#f2a81d',
+    leaf:['#3f8a3a','#5aa84a','#2f6e30','#74bf5a'],
+    wrap:['#fff9fb','#fbe9f0','#f7dbe6'],
+    rib:['#e0457b','#c22a63','#ff7aa3']
+  };
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const seen=new Set();
+  const add=(x,y,z,c)=>{const k=x+','+y+','+z;if(seen.has(k))return;seen.add(k);P.push({x,y,z,c});};
+
+  /* cone wrap, point at bottom */
+  const top=18;
+  for(let y=0;y<=top;y++){
+    const r=1.6+y*0.66;
+    const R=Math.ceil(r)+1;
+    for(let x=-R;x<=R;x++)for(let z=-R;z<=R;z++){
+      const d=Math.hypot(x,z);
+      if(Math.abs(d-r)<0.75){
+        const a=Math.atan2(z,x);
+        let c;
+        if(y>=3&&y<=6){ c=(y===3||y===6)?pal.rib[1]:pal.rib[(Math.floor(a*6+y)%2+2)%2===0?0:2]; }
+        else { const stripe=Math.floor((a*5)+y*0.35); c=stripe%2===0?pal.wrap[0]:pal.wrap[1]; if(Math.random()<.08)c=pal.wrap[2]; }
+        add(x,y,z,c);
+      }
+    }
+  }
+  /* ribbon bow loops + tails at front */
+  const bow=[[0,5,1],[1,6,1],[2,6,1],[3,5,1],[2,4,1],[1,4,1],[-1,6,1],[-2,6,1],[-3,5,1],[-2,4,1],[-1,4,1],[0,5,1],[0,3,1],[-1,2,1],[-1,1,1],[1,2,1],[1,1,1]];
+  const fz=Math.round(1.6+5*0.66)+1;
+  bow.forEach(([x,y,o])=>add(x,y,fz+o,pal.rib[y===5&&x===0?1:0]));
+  /* stems poking out the bottom */
+  for(let y=-4;y<0;y++)for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++)if((x+z+y)%2===0||Math.abs(x)+Math.abs(z)<2)add(x,y,z,pick(pal.leaf));
+
+  /* flower dome */
+  const cy=top+9, R=16;
+  const N=78, centers=[];
+  const types=['red','pink','white','daisy','blush','red','pink','daisy','white','pink','blush','red'];
+  for(let i=0;i<N;i++){
+    const t=1-(i+.5)/N*1.5; if(t<-0.5)continue;
+    const ph=Math.acos(Math.max(-1,Math.min(1,t))), th=i*2.39996;
+    const v=new THREE.Vector3(Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th));
+    centers.push({v,type:types[i%types.length],r:3+Math.random()*1.4});
+  }
+  const RR=Math.ceil(R)+3;
+  for(let x=-RR;x<=RR;x++)for(let y=-RR;y<=RR;y++)for(let z=-RR;z<=RR;z++){
+    const d=Math.hypot(x,y,z);
+    if(d>R||d<R-2.2)continue;
+    if(y<-10)continue;
+    const n=new THREE.Vector3(x,y,z).normalize();
+    let best=null,bd=1e9;
+    for(const c of centers){const a=n.distanceTo(c.v)*R;if(a<bd){bd=a;best=c;}}
+    let col,lift=0;
+    if(bd<best.r){
+      const t=best.type;
+      if(t==='daisy'){ col=bd<1.1?(Math.random()<.5?pal.daisyY:pal.daisyY2):pal.daisyW; lift=bd<1.1?1:0; }
+      else { const p=pal[t]; const ring=Math.floor(bd*1.25); col=bd<0.8?p[2]:(ring%2?p[0]:p[1]); lift=Math.round((best.r-bd)*0.55); }
+    } else {
+      col=Math.random()<.18?'#ffffff':pick(pal.leaf);
+    }
+    if(d>=R-1){
+      for(let k=0;k<=lift;k++){
+        add(Math.round(x+n.x*k),Math.round(y+cy+n.y*k),Math.round(z+n.z*k),col);
+      }
+    } else add(x,y+cy,z,bd<best.r?col:pick(pal.leaf));
+  }
+  /* buds on top */
+  [[0,0],[-5,3],[5,2],[2,-5],[-3,-4]].forEach(([bx,bz],i)=>{
+    const by=cy+Math.round(Math.sqrt(Math.max(0,R*R-bx*bx-bz*bz)))+1;
+    const p=i%2?pal.pink:pal.blush;
+    for(let y=0;y<4;y++)for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++){
+      if(y===3&&(x||z))continue;
+      if(y===0&&Math.abs(x)+Math.abs(z)===2)continue;
+      add(bx+x,by+y,bz+z,y===0?pick(pal.leaf):(y===3?p[2]:pick(p)));
+    }
+  });
+
+  /* build instanced mesh */
+  const n=P.length;
+  const geo=new THREE.BoxGeometry(.94,.94,.94);
+  const mat=new THREE.MeshLambertMaterial();
+  const mesh=new THREE.InstancedMesh(geo,mat,n);
+  const midY=(cy+top)/2-4;
+  const tgt=[],st=[],dl=[];
+  for(let i=0;i<n;i++){
+    const p=P[i];
+    mesh.setColorAt(i,C(p.c));
+    tgt.push(new THREE.Vector3(p.x,p.y-midY,p.z));
+    const dir=new THREE.Vector3(Math.random()-.5,Math.random()-.2,Math.random()-.5).normalize().multiplyScalar(60+Math.random()*60);
+    st.push(dir);
+    dl.push((p.y+6)/48*1.8+Math.random()*.5);
+  }
+  mesh.instanceColor.needsUpdate=true;
+  const group=new THREE.Group(); group.add(mesh); scene.add(group);
+  group.rotation.x=0.12;
+
+  /* sparkles */
+  const sg=new THREE.BufferGeometry(), sp=[];
+  for(let i=0;i<260;i++)sp.push((Math.random()-.5)*90,(Math.random()-.5)*80,(Math.random()-.5)*90);
+  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  const spark=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffc9da,size:.45,transparent:true,opacity:.8}));
+  scene.add(spark);
+
+  const m4=new THREE.Matrix4(), q=new THREE.Quaternion(), sc=new THREE.Vector3(1,1,1), pos=new THREE.Vector3();
+  const easeBack=t=>{const c=1.5;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+  let built=false; const T0=performance.now(); const DUR=1.1;
+  function place(time){
+    let done=true;
+    for(let i=0;i<n;i++){
+      let t=reduce?1:(time-dl[i])/DUR;
+      if(t<1)done=false;
+      t=Math.max(0,Math.min(1,t));
+      const e=t<=0?0:easeBack(t);
+      pos.copy(st[i]).lerp(tgt[i],e);
+      const s=t<=0?0.001:Math.min(1,t*2);
+      sc.set(s,s,s);
+      m4.compose(pos,q,sc); mesh.setMatrixAt(i,m4);
+    }
+    mesh.instanceMatrix.needsUpdate=true;
+    return done;
+  }
+
+  /* drag to spin */
+  let drag=false,lx=0,ly=0,vy=0.004,rx=0.12;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);$('#hint').style.opacity=0;});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;group.rotation.y+=dx*.008;vy=dx*.0012;rx=Math.max(-.5,Math.min(.6,rx+dy*.004));});
+  const up=()=>{drag=false;};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+  function size(){
+    const w=cv.clientWidth,h=cv.clientHeight;
+    ren.setSize(w,h,false); cam.aspect=w/h;
+    const fit=w<h?150:112;
+    cam.position.set(0,6,fit); cam.lookAt(0,w<h?4:5,0);
+    cam.updateProjectionMatrix();
+  }
+  const ro=new ResizeObserver(size); ro.observe(cv); size();
+
+  function loop(now){
+    const t=(now-T0)/1000;
+    if(!built) built=place(t);
+    if(!drag){ vy+= (0.004-vy)*0.02; group.rotation.y+= reduce?0:vy; }
+    group.rotation.x+=(rx-group.rotation.x)*.08;
+    group.position.y=Math.sin(t*1.2)*.6;
+    spark.rotation.y=t*.03; spark.material.opacity=.55+Math.sin(t*2)*.25;
+    ren.render(scene,cam);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
